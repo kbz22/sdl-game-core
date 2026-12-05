@@ -9,14 +9,14 @@
 namespace sgc::asset
 {
     using data::AssetId;
-    using Metadata = std::variant<std::wstring>;    
+    using MetadataValue = std::variant<std::wstring>;
 
     enum class MetadataType : uint16_t
     {
         Name,
     };
 
-    using MetadataMap = std::unordered_map<MetadataType, Metadata>;
+    using MetadataMap = std::unordered_map<MetadataType, MetadataValue>;
     using AssetMetadataMap = std::unordered_map<AssetId, MetadataMap>;
     
     struct AssetMetadata
