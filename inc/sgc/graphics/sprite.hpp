@@ -14,7 +14,7 @@ namespace sgc::graphics {
     class Sprite : public IDrawable {
         private:            
             std::shared_ptr<Tileset> m_tileset;
-            PixelPosition2D m_position{ 0, 0 };            
+            PixelPosition2D m_position{ 0, 0 };
             tile::TileId m_tilesetPosition{ 0 };
 
         public:
