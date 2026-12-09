@@ -9,8 +9,8 @@ namespace sgc::data
 
     struct RuntimeBuilderContext
     {
-        ResourceManager &manager;
-        SDL_Renderer *renderer;
+        ResourceManager *manager = nullptr;
+        SDL_Renderer *renderer = nullptr;
     };
 
     template<typename AssetT>

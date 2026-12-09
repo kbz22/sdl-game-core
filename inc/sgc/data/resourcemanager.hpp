@@ -14,7 +14,7 @@ namespace sgc::data
     {
         private:
             std::unordered_map<AssetId, std::any> m_cache{};
-            RuntimeBuilderContext m_context{*this};
+            RuntimeBuilderContext m_context{this};
 
             template<class AssetT>
             void AddRuntimeFromAsset(AssetId id, const AssetT &asset)

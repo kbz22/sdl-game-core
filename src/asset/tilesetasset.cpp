@@ -33,7 +33,7 @@ sgc::asset::TilesetAsset sgc::asset::AssetDeserializer<sgc::asset::TilesetAsset>
 template<>
 std::shared_ptr<void> sgc::data::RuntimeBuilder<TilesetAsset>::Build(const TilesetAsset &asset, const RuntimeBuilderContext &context)
 {
-    auto image = context.manager.Get<sgc::graphics::Image>(asset.imageId);
+    auto image = context.manager->Get<sgc::graphics::Image>(asset.imageId);
 
     if(image == nullptr)
     {
