@@ -1,5 +1,4 @@
 #include "sgc/asset/assetheader.hpp"
-#include "sgc/data/resourcecontext.hpp"
 #include "sgc/data/serialization.hpp"
 
 sgc::data::AssetHeader sgc::asset::AssetDeserializer<sgc::data::AssetHeader>::Deserialize(const std::vector<uint8_t> &data)
