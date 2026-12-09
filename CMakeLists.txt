@@ -42,8 +42,7 @@ add_library(sdl-game-core STATIC
     src/debug/log.cpp
 
     src/asset/imageasset.cpp    
-    src/asset/tilesetassetdeserializer.cpp
-    src/asset/tilesetassetserializer.cpp
+    src/asset/tilesetasset.cpp    
     src/asset/chunkedtilestorageassetdeserializer.cpp
     src/asset/chunkedtilestorageassetserializer.cpp
     src/asset/chunkedtilestorageassetbuilder.cpp
