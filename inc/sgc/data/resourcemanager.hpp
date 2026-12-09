@@ -1,53 +1,55 @@
 #pragma once
 
-#include "sgc/data/package.hpp"
 #include "sgc/data/asset.hpp"
-#include "sgc/graphics/image.hpp"
-#include "sgc/graphics/rendercontext.hpp"
-#include "sgc/data/resourcecontext.hpp"
-#include "sgc/asset/assetdeserializer.hpp"
-#include <unordered_map>
+#include "sgc/data/package.hpp"
+#include "sgc/data/runtimebuilder.hpp"
+#include "sgc/data/except.hpp"
 #include <memory>
+#include <format>
 
-namespace sgc::data {
-
-    class ResourceManager {
-
-        private:
-            Package* m_package = nullptr;
-            // std::unordered_map<AssetId, std::shared_ptr<sgc::graphics::Image>> m_images;
-            std::unordered_map<AssetId, std::shared_ptr<void>> m_cache;
-
-        public:        
-            void Mount(Package* package);
-            // std::shared_ptr<sgc::graphics::Image> LoadImage(ResourceContext& context, AssetId id);    
-            template<typename T>
-            std::shared_ptr<T> LoadResource(AssetId id, ResourceContext& context);
-    };
-
-    template<typename T>
-    std::shared_ptr<T> ResourceManager::LoadResource(
-        AssetId id,
-        ResourceContext& context
-    )
+namespace sgc::data
+{
+    class ResourceManager
     {
-        // Check cache
-        auto it = m_cache.find(id);
-        if (it != m_cache.end())
-        {
-            return std::static_pointer_cast<T>(it->second);
-        }
+        private:
+            std::unordered_map<AssetId, std::shared_ptr<void>> m_cache{};
 
-        // Read raw bytes from package
-        const auto data = m_package->ReadAssetData(id);
+            template<class AssetT>
+            void AddRuntimeFromAsset(AssetId id, const AssetT &asset)
+            {
+                if(m_cache.contains(id))
+                {
+                    auto msg = std::format("ResourceManager::AddRuntimeFromAsset: asset with id {} already present in cache", id);
+                    throw CacheAssetAlreadyExists(msg);
+                }
 
-        // Let the loader create the object
-        std::shared_ptr<T> resource = sgc::asset::AssetDeserializer<T>::Deserialize(data);
+                try
+                {
+                    auto runtime = RuntimeBuilder<AssetT>::Build(asset);
+                    if(runtime != nullptr)
+                    {
+                        m_cache[id] = std::move(runtime);
+                    }
+                }
+                catch(const RuntimeBuilderFailure& e)
+                {
+                    auto msg = std::format("ResourceManager::AddRuntimeFromAsset: asset with id {} failed to create - {}", id, e.what());
+                    throw RuntimeCreationFailure(msg);
+                }
+            }
 
-        // Store in cache
-        m_cache[id] = resource;
-
-        return resource;
-    }
-
+        public:
+            void LoadAssets(Package &package);
+            
+            template<class RuntimeT>
+            std::shared_ptr<RuntimeT> Get(AssetId id) const 
+            {
+                if(m_cache.contains(id))
+                {
+                    return nullptr;
+                }
+                
+                return std::dynamic_pointer_cast<RuntimeT>(m_cache.at(id));
+            }
+    };
 }
