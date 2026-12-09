@@ -16,6 +16,10 @@ namespace sgc::data
             std::unordered_map<AssetId, std::any> m_cache{};
             RuntimeBuilderContext m_context{this};
 
+        public:
+            void SetRenderer(SDL_Renderer *renderer);
+            void LoadAssets(Package &package);
+
             template<class AssetT>
             void AddRuntimeFromAsset(AssetId id, const AssetT &asset)
             {
@@ -27,7 +31,7 @@ namespace sgc::data
 
                 try
                 {
-                    auto runtime = RuntimeBuilder<AssetT>::Build(asset);
+                    auto runtime = RuntimeBuilder<AssetT>::Build(asset, m_context);
                     if(runtime != nullptr)
                     {
                         m_cache[id] = std::move(runtime);
@@ -39,10 +43,6 @@ namespace sgc::data
                     throw RuntimeCreationFailure(msg);
                 }
             }
-
-        public:
-            void SetRenderer(SDL_Renderer *renderer);
-            void LoadAssets(Package &package);
 
             template<class T>
             std::shared_ptr<T> any_shared_cast(const std::any& a) const
