@@ -1,17 +1,16 @@
 #pragma once
 
-#include "sgc/asset/binaryasset.hpp"
+#include "sgc/asset/unknownasset.hpp"
 #include "sgc/asset/mapasset.hpp"
 #include "sgc/asset/tilesetasset.hpp"
 #include "sgc/asset/imageasset.hpp"
 #include "sgc/asset/metadataasset.hpp"
+#include "sgc/asset/externalasset.hpp"
 
 #include <variant>
 
 namespace sgc::asset
 {
-    struct UnknownAsset : public BinaryAsset {};
-    struct ExternalAsset : public BinaryAsset {};
 
     using AssetVariant = std::variant<
         std::shared_ptr<sgc::asset::UnknownAsset>,
