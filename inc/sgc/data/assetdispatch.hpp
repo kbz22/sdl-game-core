@@ -13,11 +13,11 @@ namespace sgc::data
         {
             if (static_cast<std::size_t>(assetType) == I)
             {
-                f(std::type_identity<std::variant_alternative_t<I, AssetVariant>>{});
+                fun(std::type_identity<std::variant_alternative_t<I, AssetVariant>>{});
             }
             else
             {
-                dispatch<I + 1>(assetType, std::forward<F>(fun));
+                AssetDispatch<I + 1>(assetType, std::forward<F>(fun));
             }
         }
         else
