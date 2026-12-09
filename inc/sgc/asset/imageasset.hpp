@@ -1,8 +1,8 @@
 #pragma once
 
-#include <vector>
 #include "sgc/asset/assetserializer.hpp"
 #include "sgc/asset/assetdeserializer.hpp"
+#include <vector>
 
 namespace sgc::asset {
 
@@ -23,9 +23,7 @@ namespace sgc::asset {
     struct AssetDeserializer<ImageAsset>
     {
         public:
-            static ImageAsset Deserialize(
-                const std::vector<uint8_t> &data
-            );
+            static ImageAsset Deserialize(const std::vector<uint8_t> &data);
     };
 
 }

@@ -41,8 +41,7 @@ endif()
 add_library(sdl-game-core STATIC
     src/debug/log.cpp
 
-    src/asset/imageassetdeserializer.cpp
-    src/asset/imageassetserializer.cpp
+    src/asset/imageasset.cpp    
     src/asset/tilesetassetdeserializer.cpp
     src/asset/tilesetassetserializer.cpp
     src/asset/chunkedtilestorageassetdeserializer.cpp
