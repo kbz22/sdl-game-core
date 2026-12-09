@@ -6,13 +6,15 @@
 #include "sgc/data/except.hpp"
 #include <memory>
 #include <format>
+#include <any>
 
 namespace sgc::data
 {
     class ResourceManager
     {
         private:
-            std::unordered_map<AssetId, std::shared_ptr<void>> m_cache{};
+            std::unordered_map<AssetId, std::any> m_cache{};
+            RuntimeBuilderContext m_context{*this};
 
             template<class AssetT>
             void AddRuntimeFromAsset(AssetId id, const AssetT &asset)
@@ -39,7 +41,18 @@ namespace sgc::data
             }
 
         public:
+            void SetRenderer(SDL_Renderer *renderer);
             void LoadAssets(Package &package);
+
+            template<class T>
+            std::shared_ptr<T> any_shared_cast(const std::any& a) const
+            {
+                if (auto* p = std::any_cast<std::shared_ptr<T>>(&a))
+                {
+                        return *p;
+                }                
+                return nullptr;
+            }
             
             template<class RuntimeT>
             std::shared_ptr<RuntimeT> Get(AssetId id) const 
@@ -49,7 +62,7 @@ namespace sgc::data
                     return nullptr;
                 }
                 
-                return std::dynamic_pointer_cast<RuntimeT>(m_cache.at(id));
+                return any_shared_cast<RuntimeT>(m_cache.at(id));
             }
     };
 }

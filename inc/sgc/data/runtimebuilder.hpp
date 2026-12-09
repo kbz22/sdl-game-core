@@ -3,10 +3,13 @@
 #include "sgc/asset/assets.hpp"
 #include "sgc/asset/assetruntimes.hpp"
 
-namespace sgc::data {
+namespace sgc::data 
+{
+    class ResourceManager;
 
     struct RuntimeBuilderContext
     {
+        ResourceManager &manager;
         SDL_Renderer *renderer;
     };
 
