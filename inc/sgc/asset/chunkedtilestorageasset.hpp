@@ -6,7 +6,6 @@
 #include "sgc/asset/assetbuilder.hpp"
 #include "sgc/asset/assetserializer.hpp"
 #include "sgc/asset/assetdeserializer.hpp"
-#include "sgc/asset/runtimebuilder.hpp"
 
 namespace sgc::data {
     struct TileChunk;
@@ -45,12 +44,6 @@ namespace sgc::asset {
         static sgc::asset::ChunkedTileStorageAsset Deserialize(
             const std::vector<uint8_t>& data
         );
-    };
-
-    template<>
-    struct RuntimeBuilder<sgc::data::ChunkedTileStorage>
-    {
-        static std::shared_ptr<sgc::data::ChunkedTileStorage> Build(const ChunkedTileStorageAsset& asset);
     };
 
 }
