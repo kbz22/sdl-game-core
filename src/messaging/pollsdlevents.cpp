@@ -1,5 +1,6 @@
-#include "sgc/messaging/event.hpp"
 #include "sgc/sdl/sdl.hpp"
+#include "sgc/messaging/event.hpp"
+
 
 using sgc::messaging::EventBus;
 

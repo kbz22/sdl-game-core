@@ -2,16 +2,15 @@
 
 #ifdef _WIN32
 
-#include <windows.h>
+#include "sgc/sdl/forward_win32.hpp"
 #include <SDL3/SDL.h>
 
 // This is only for windows
 
-namespace sgc::sdl {
-
+namespace sgc::sdl 
+{
     SDL_Window* CreateWindowWin32(HWND hwnd, int width, int height);
     HWND GetWin32HWND(SDL_Window* window);
-
 }
 
 #else
