@@ -59,7 +59,7 @@ void sgc::sdl::DestroyWindow(SDL_Window* window)
     }
 }
 
-void sgc::sdl::Clear(graphics::RenderContext const& context, sgc::graphics::color color)
+void sgc::sdl::Clear(graphics::RenderContext const& context, sgc::graphics::Color color)
 {
     if (!context.renderer) {
         return;

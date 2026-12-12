@@ -23,7 +23,7 @@ sgc::math::fvec2 sgc::graphics::Line::GetEnd() const
     return m_end;
 }
 
-sgc::graphics::color sgc::graphics::Line::GetColor() const
+sgc::graphics::Color sgc::graphics::Line::GetColor() const
 {
     return m_color;
 }
@@ -38,7 +38,7 @@ void sgc::graphics::Line::SetEnd(sgc::math::fvec2 end)
     m_end = end;
 }
 
-void sgc::graphics::Line::SetColor(sgc::graphics::color color)
+void sgc::graphics::Line::SetColor(sgc::graphics::Color color)
 {
     m_color = color;
 }

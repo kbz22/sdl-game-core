@@ -12,7 +12,7 @@ namespace sgc::graphics {
     class Rectangle : public IDrawable {
         private:            
             SDL_FRect m_rect;            
-            graphics::color m_color{ 255, 255, 255, 255 };
+            graphics::Color m_color{ 255, 255, 255, 255 };
 
         public:
             Rectangle(int x, int y, int width, int height);
@@ -21,12 +21,12 @@ namespace sgc::graphics {
             PixelPosition2D GetPosition() const;
             PixelSize2D GetSize() const;
             uint8_t GetAlpha() const;
-            graphics::color GetColor() const;
+            graphics::Color GetColor() const;
 
             void SetPosition(PixelPosition2D position);
             void SetSize(PixelSize2D size);
             void SetAlpha(uint8_t alpha);
-            void SetColor(graphics::color color);        
+            void SetColor(graphics::Color color);        
             
             void Draw(const RenderContext& context) override;
     };

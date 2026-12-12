@@ -35,7 +35,7 @@ sgc::graphics::PixelSize2D sgc::graphics::LineGrid::GetCellSize() const
     return m_cellSize;
 }
 
-sgc::graphics::color sgc::graphics::LineGrid::GetColor() const
+sgc::graphics::Color sgc::graphics::LineGrid::GetColor() const
 {
     return m_color;
 }
@@ -60,7 +60,7 @@ void sgc::graphics::LineGrid::SetCellSize(sgc::graphics::PixelSize2D cellSize)
     m_cellSize = cellSize;
 }
 
-void sgc::graphics::LineGrid::SetColor(sgc::graphics::color color)
+void sgc::graphics::LineGrid::SetColor(sgc::graphics::Color color)
 {
     m_color = color;
 }

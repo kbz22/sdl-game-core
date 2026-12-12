@@ -40,7 +40,7 @@ uint8_t sgc::graphics::Rectangle::GetAlpha() const
     return m_color.a;
 }
 
-sgc::graphics::color sgc::graphics::Rectangle::GetColor() const
+sgc::graphics::Color sgc::graphics::Rectangle::GetColor() const
 {
     return m_color;
 }
@@ -62,7 +62,7 @@ void sgc::graphics::Rectangle::SetAlpha(uint8_t alpha)
     m_color.a = alpha;
 }
 
-void sgc::graphics::Rectangle::SetColor(sgc::graphics::color color)
+void sgc::graphics::Rectangle::SetColor(sgc::graphics::Color color)
 {
     m_color = color;
 }

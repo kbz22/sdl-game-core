@@ -12,7 +12,7 @@ namespace sgc::graphics {
 
     class LineGrid : public IDrawable {
         private:            
-            graphics::color m_color{ 255, 255, 255, 255 };
+            graphics::Color m_color{ 255, 255, 255, 255 };
             PixelPosition2D m_position{ 0, 0 };
             PixelSize2D m_size{ 0, 0 };
             PixelSize2D m_cellSize{ 32, 32 };
@@ -24,13 +24,13 @@ namespace sgc::graphics {
             PixelPosition2D GetPosition() const;
             PixelSize2D GetSize() const;
             uint8_t GetAlpha() const;
-            graphics::color GetColor() const;
+            graphics::Color GetColor() const;
             PixelSize2D GetCellSize() const;
 
             void SetPosition(PixelPosition2D position);
             void SetSize(PixelSize2D size);
             void SetAlpha(uint8_t alpha);
-            void SetColor(graphics::color value);
+            void SetColor(graphics::Color value);
             void SetCellSize(PixelSize2D cellSize);
 
             void Draw(const RenderContext& context) override;

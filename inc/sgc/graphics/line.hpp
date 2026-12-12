@@ -12,7 +12,7 @@ namespace sgc::graphics
         private:
             math::fvec2 m_start;
             math::fvec2 m_end;
-            graphics::color m_color{ 255, 255, 255, 255 };
+            graphics::Color m_color{ 255, 255, 255, 255 };
 
         public:
             Line(math::fvec2 start, math::fvec2 end);
@@ -20,11 +20,11 @@ namespace sgc::graphics
 
             math::fvec2 GetStart() const;
             math::fvec2 GetEnd() const;
-            graphics::color GetColor() const;
+            graphics::Color GetColor() const;
 
             void SetStart(math::fvec2 start);
             void SetEnd(math::fvec2 end);
-            void SetColor(graphics::color color);
+            void SetColor(graphics::Color color);
 
             void Draw(const RenderContext& context) override;
     };

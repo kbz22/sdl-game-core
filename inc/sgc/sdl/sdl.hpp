@@ -8,8 +8,8 @@
 #include "sgc/graphics/rendercontext.hpp"
 #include "sgc/messaging/eventbus.hpp"
 
-namespace sgc::sdl {
-
+namespace sgc::sdl 
+{
     bool InitVideo();
 
     void Shutdown();
@@ -22,7 +22,7 @@ namespace sgc::sdl {
 
     void DestroyWindow(SDL_Window* window);
 
-    void Clear(graphics::RenderContext const& context, graphics::color color);
+    void Clear(graphics::RenderContext const& context, graphics::Color color);
 
     void Render(graphics::RenderContext const& context);
 
