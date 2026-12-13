@@ -4,9 +4,10 @@
 sgc::graphics::Tileset::Tileset(std::shared_ptr<Image> image, graphics::PixelSize2D tileSize) :
     m_image(image),
     m_tileSize(tileSize)
-{    
-    m_gridSize.x = m_image->m_width / m_tileSize.x;
-    m_gridSize.y = m_image->m_height / m_tileSize.y;
+{
+    auto imageSize = m_image->GetSize();
+    m_gridSize.x = imageSize.x / m_tileSize.x;
+    m_gridSize.y = imageSize.y / m_tileSize.y;
 }
 
 SDL_FRect sgc::graphics::Tileset::GetTileRect(tile::TileId id) const
@@ -28,7 +29,7 @@ SDL_FRect sgc::graphics::Tileset::GetTileRect(tile::TileId id) const
 
 SDL_Texture* sgc::graphics::Tileset::GetTexture() const
 {
-    return m_image->m_texture.get();
+    return m_image->GetTexture();
 }
 
 sgc::graphics::PixelSize2D sgc::graphics::Tileset::GetTileSize() const

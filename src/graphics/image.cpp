@@ -2,7 +2,9 @@
 #include "sgc/debug/log.hpp"
 #include <SDL3_image/SDL_image.h>
 
-bool sgc::graphics::Image::LoadTexture(SDL_Renderer* renderer, std::filesystem::path path, TextureFilterMode filterMode)
+using sgc::graphics::Image;
+
+bool Image::LoadTexture(SDL_Renderer* renderer, std::filesystem::path path, TextureFilterMode filterMode)
 {    
     using namespace sgc;
     sgc::graphics::TexturePtr texture(IMG_LoadTexture(renderer, path.string().c_str()));
@@ -27,7 +29,7 @@ bool sgc::graphics::Image::LoadTexture(SDL_Renderer* renderer, std::filesystem::
     return true;
 }
 
-bool sgc::graphics::Image::LoadTexture(SDL_Renderer* renderer, std::vector<uint8_t> data, TextureFilterMode filterMode)
+bool Image::LoadTexture(SDL_Renderer* renderer, std::vector<uint8_t> data, TextureFilterMode filterMode)
 {    
     SDL_IOStream* stream = SDL_IOFromConstMem(data.data(), data.size());
 
@@ -53,13 +55,13 @@ bool sgc::graphics::Image::LoadTexture(SDL_Renderer* renderer, std::vector<uint8
     return true;
 }
 
-void sgc::graphics::Image::SetTexture(TexturePtr texture, TextureFilterMode filterMode)
+void Image::SetTexture(TexturePtr texture, TextureFilterMode filterMode)
 {
     SDL_SetTextureScaleMode(texture.get(), static_cast<SDL_ScaleMode>(filterMode));
     m_texture = std::move(texture);
 }
 
-sgc::graphics::PixelSize2D sgc::graphics::Image::GetSize() const
+sgc::graphics::PixelSize2D Image::GetSize() const
 {
     return { m_width, m_height };
 }
@@ -69,4 +71,9 @@ void sgc::graphics::TextureDeleter::operator()(SDL_Texture* p) const noexcept
     if (p) {
         SDL_DestroyTexture(p);
     }
+}
+
+SDL_Texture* Image::GetTexture() const
+{
+    return m_texture.get();
 }

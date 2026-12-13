@@ -10,8 +10,6 @@
 
 namespace sgc::graphics 
 {
-    class Tileset;    
-
     struct TextureDeleter {
         void operator()(SDL_Texture* p) const noexcept;
     };
@@ -35,10 +33,12 @@ namespace sgc::graphics
         public: 
             Image() = default;
             PixelSize2D GetSize() const;
+            SDL_Texture* GetTexture() const;
+
             bool LoadTexture(SDL_Renderer* renderer, std::filesystem::path path, TextureFilterMode filterMode = TextureFilterMode::Nearest);
             bool LoadTexture(SDL_Renderer* renderer, std::vector<uint8_t> data, TextureFilterMode filterMode = TextureFilterMode::Nearest);
 
-        friend class Tileset;
+        friend class ImageResource;
     };
 
 }
