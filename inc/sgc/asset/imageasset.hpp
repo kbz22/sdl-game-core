@@ -12,6 +12,9 @@ namespace sgc::asset {
         std::vector<uint8_t> data;
     };
 
+    // this is so my stupid approach with RuntimeBuilder doesn't need changing
+    struct ImageResourceAsset : public ImageAsset {}; 
+
     template<>
     struct AssetSerializer<ImageAsset>
     {
