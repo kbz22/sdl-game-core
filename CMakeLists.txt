@@ -79,6 +79,7 @@ add_library(sdl-game-core STATIC
 
     src/sdl/sdl.cpp
     src/sdl/sdl_win32.cpp
+    src/sdl/renderservice.cpp
 
     src/coordinates/screenworld.cpp
 
