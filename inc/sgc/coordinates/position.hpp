@@ -23,26 +23,28 @@ namespace sgc::coordinates
             return *this;
         }
 
-        Position2D& operator+(const math::vec2& other)
+        Position2D operator+(const math::vec2& other)
         {
-            x = x + other.x;
-            y = y + other.y;
-
-            return *this;
+            return {
+                x + other.x,
+                y + other.y
+            };
         }
 
-        Position2D& operator+(const PositionOffset2D<Type>& other)
+        Position2D operator+(const PositionOffset2D<Type>& other)
         {
-            x = x + other.x;
-            y = y + other.y;
-
-            return *this;
+            return {
+                x + other.x,
+                y + other.y
+            };
         }
 
-        Position2D& operator-(const PositionOffset2D<Type>& other)
+        Position2D operator-(const PositionOffset2D<Type>& other)
         {
-            x = x - other.x;
-            y = y - other.y;
+            return {
+                x - other.x,
+                y - other.y
+            };
 
             return *this;
         }
