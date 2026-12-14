@@ -11,7 +11,7 @@
 namespace sgc::data {
 
     constexpr size_t c_packageMagicSize = 4;
-    constexpr uint32_t c_packageVersion = 2;
+    constexpr uint32_t c_packageVersion = 3;
     constexpr inline uint8_t c_packageMagic[c_packageMagicSize] = { 'S', 'G', 'C', 'P' };
 
     struct PackageHeader {

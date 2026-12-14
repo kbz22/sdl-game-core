@@ -15,6 +15,8 @@ namespace sgc::data {
         Map,
         Tileset,
         Texture,
+        Database,
+        Strings,
 
         Metadata,
         External,

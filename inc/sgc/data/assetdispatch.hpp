@@ -8,7 +8,8 @@ namespace sgc::data
     using sgc::asset::AssetVariant;
 
     template <std::size_t I = 0, typename F>
-    void AssetDispatch(AssetType assetType, F &&fun) {
+    void AssetDispatch(AssetType assetType, F &&fun) 
+    {
         if constexpr (I <std::variant_size_v<AssetVariant>) 
         {
             if (static_cast<std::size_t>(assetType) == I)
