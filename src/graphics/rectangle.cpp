@@ -1,7 +1,12 @@
 #include "sgc/graphics/rectangle.hpp"
 #include "sgc/coordinates/screenworld.hpp"
 
-sgc::graphics::Rectangle::Rectangle(int x, int y, int width, int height) :
+using   sgc::graphics::Rectangle,
+        sgc::graphics::PixelPosition2D,
+        sgc::graphics::PixelSize2D,
+        sgc::graphics::Color;
+
+Rectangle::Rectangle(int x, int y, int width, int height) :
     m_rect{
         static_cast<float>(x),
         static_cast<float>(y),
@@ -10,7 +15,7 @@ sgc::graphics::Rectangle::Rectangle(int x, int y, int width, int height) :
     }
 {}
 
-sgc::graphics::Rectangle::Rectangle(sgc::graphics::PixelPosition2D position, sgc::graphics::PixelSize2D size) :
+Rectangle::Rectangle(PixelPosition2D position, PixelSize2D size) :
     m_rect{
         static_cast<float>(position.x),
         static_cast<float>(position.y),
@@ -19,55 +24,65 @@ sgc::graphics::Rectangle::Rectangle(sgc::graphics::PixelPosition2D position, sgc
     }    
 {}
 
-sgc::graphics::PixelPosition2D sgc::graphics::Rectangle::GetPosition() const
+PixelPosition2D Rectangle::GetPosition() const
 {
-    return sgc::graphics::PixelPosition2D{
+    return PixelPosition2D{
         static_cast<sgc::math::ival>(m_rect.x),
         static_cast<sgc::math::ival>(m_rect.y)
     };
 }
 
-sgc::graphics::PixelSize2D sgc::graphics::Rectangle::GetSize() const
+PixelSize2D Rectangle::GetSize() const
 {
-    return sgc::graphics::PixelSize2D{
+    return PixelSize2D{
         static_cast<sgc::math::ival>(m_rect.w),
         static_cast<sgc::math::ival>(m_rect.h)
     };
 }
 
-uint8_t sgc::graphics::Rectangle::GetAlpha() const
+uint8_t Rectangle::GetAlpha() const
 {
     return m_color.a;
 }
 
-sgc::graphics::Color sgc::graphics::Rectangle::GetColor() const
+Color Rectangle::GetColor() const
 {
     return m_color;
 }
 
-void sgc::graphics::Rectangle::SetPosition(sgc::graphics::PixelPosition2D position)
+bool Rectangle::GetFilled() const
+{
+    return m_filled;
+}
+
+void Rectangle::SetPosition(PixelPosition2D position)
 {
     m_rect.x = static_cast<float>(position.x);
     m_rect.y = static_cast<float>(position.y);
 }
 
-void sgc::graphics::Rectangle::SetSize(sgc::graphics::PixelSize2D size)
+void Rectangle::SetSize(PixelSize2D size)
 {
     m_rect.w = static_cast<float>(size.x);
     m_rect.h = static_cast<float>(size.y);
 }
 
-void sgc::graphics::Rectangle::SetAlpha(uint8_t alpha)
+void Rectangle::SetAlpha(uint8_t alpha)
 {
     m_color.a = alpha;
 }
 
-void sgc::graphics::Rectangle::SetColor(sgc::graphics::Color color)
+void Rectangle::SetColor(Color color)
 {
     m_color = color;
 }
 
-void sgc::graphics::Rectangle::Draw(const RenderContext& context)
+void Rectangle::SetFilled(bool filled)
+{
+    m_filled = filled;
+}
+
+void Rectangle::Draw(const RenderContext& context)
 {
     if (!context.renderer)
         return;
@@ -97,7 +112,14 @@ void sgc::graphics::Rectangle::Draw(const RenderContext& context)
         size.y - position.y
     };
 
-    SDL_RenderRect(context.renderer, &screenRect);
+    if(m_filled)
+    {
+        SDL_RenderFillRect(context.renderer, &screenRect);
+    }
+    else
+    {
+        SDL_RenderRect(context.renderer, &screenRect);
+    }
 }
 
     

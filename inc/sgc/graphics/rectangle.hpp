@@ -13,6 +13,7 @@ namespace sgc::graphics {
         private:            
             SDL_FRect m_rect;            
             graphics::Color m_color{ 255, 255, 255, 255 };
+            bool m_filled = false;
 
         public:
             Rectangle(int x, int y, int width, int height);
@@ -22,11 +23,13 @@ namespace sgc::graphics {
             PixelSize2D GetSize() const;
             uint8_t GetAlpha() const;
             graphics::Color GetColor() const;
+            bool GetFilled() const;
 
             void SetPosition(PixelPosition2D position);
             void SetSize(PixelSize2D size);
             void SetAlpha(uint8_t alpha);
-            void SetColor(graphics::Color color);        
+            void SetColor(graphics::Color color);
+            void SetFilled(bool);
             
             void Draw(const RenderContext& context) override;
     };
