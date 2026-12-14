@@ -77,6 +77,7 @@ add_library(sdl-game-core STATIC
     src/graphics/drawablelayers.cpp
     src/graphics/pixel.cpp
     src/graphics/imageresource.cpp
+    src/graphics/checkerboard.cpp
 
     src/sdl/sdl.cpp
     src/sdl/sdl_win32.cpp
