@@ -47,8 +47,7 @@ add_library(sdl-game-core STATIC
     src/asset/chunkedtilestorageassetserializer.cpp
     src/asset/chunkedtilestorageassetbuilder.cpp
     src/asset/chunkedtilestoragebuilder.cpp
-    src/asset/mapassetserializer.cpp
-    src/asset/mapassetdeserializer.cpp
+    src/asset/mapasset.cpp    
     src/asset/tilestorageassetbuilder.cpp
     src/asset/assetheaderserializer.cpp
     src/asset/assetheaderdeserializer.cpp
