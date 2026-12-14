@@ -1,8 +1,10 @@
 #include "sgc/asset/metadataasset.hpp"
 #include "sgc/data/serialization.hpp"
+#include "sgc/data/runtimebuilder.hpp"
 #include <stdexcept>
 
-using sgc::asset::AssetMetadata, sgc::asset::AssetSerializer, sgc::asset::AssetDeserializer;
+using sgc::asset::AssetMetadata, sgc::asset::AssetSerializer, sgc::asset::AssetDeserializer,
+      sgc::data::RuntimeBuilder;
 
 AssetMetadata AssetDeserializer<AssetMetadata>::Deserialize(const std::vector<uint8_t>& bytes)
 {
@@ -72,4 +74,9 @@ std::vector<uint8_t> AssetSerializer<AssetMetadata>::Serialize(const AssetMetada
     }
 
     return std::move(writer.buffer);
+}
+
+std::shared_ptr<void> RuntimeBuilder<AssetMetadata>::Build(const AssetMetadata&asset, const RuntimeBuilderContext &context)
+{
+    return nullptr;
 }
