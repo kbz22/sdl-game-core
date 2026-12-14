@@ -1,7 +1,6 @@
 #pragma once
 
-#include "sgc/asset/assets.hpp"
-#include "sgc/asset/assetruntimes.hpp"
+#include <SDL3/SDL.h>
 
 namespace sgc::data 
 {
