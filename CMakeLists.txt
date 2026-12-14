@@ -53,6 +53,7 @@ add_library(sdl-game-core STATIC
     src/asset/assetheaderdeserializer.cpp
     src/asset/metadataasset.cpp
     src/asset/binaryasset.cpp
+    src/asset/dummyruntimebuilders.cpp
 
     src/data/chunkedtilestorage.cpp
     src/data/statictilestorage.cpp
