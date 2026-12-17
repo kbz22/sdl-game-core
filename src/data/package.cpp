@@ -69,6 +69,7 @@ bool Package::Open(std::span<uint8_t> data)
     }
 
     m_dataOffset = header.dataOffset;
+    m_version = header.version;
 
     if(data.size() < sizeof(header) + header.assetCount * sizeof(PackageEntry))
         return false;
