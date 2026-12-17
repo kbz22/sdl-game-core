@@ -9,9 +9,9 @@ namespace sgc::asset
     template<>
     struct AssetDeserializer<ExternalAsset>
     {
-        static BinaryAsset Deserialize(const std::vector<uint8_t>& bytes)
+        static ExternalAsset Deserialize(const std::vector<uint8_t>& bytes)
         {
-            return AssetDeserializer<BinaryAsset>::Deserialize(bytes);
+            return {AssetDeserializer<BinaryAsset>::Deserialize(bytes)};
         }
     };
 
@@ -19,7 +19,7 @@ namespace sgc::asset
     struct AssetSerializer<ExternalAsset>
     {
         public:
-            static std::vector<uint8_t> Serialize(const BinaryAsset &asset)
+            static std::vector<uint8_t> Serialize(const ExternalAsset &asset)
             {
                 return AssetSerializer<BinaryAsset>::Serialize(asset);
             }
