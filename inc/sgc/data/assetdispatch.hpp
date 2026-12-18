@@ -10,7 +10,7 @@ namespace sgc::data
     template <std::size_t I = 0, typename F>
     void AssetDispatch(AssetType assetType, F &&fun) 
     {
-        if constexpr (I <std::variant_size_v<AssetVariant>) 
+        if constexpr (I < std::variant_size_v<AssetVariant>)
         {
             if (static_cast<std::size_t>(assetType) == I)
             {
@@ -23,7 +23,7 @@ namespace sgc::data
         }
         else
         {
-            throw std::logic_error("unknown Kind");
+            throw std::logic_error("unknown asset type");
         }
     }
 
